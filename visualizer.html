@@ -1,0 +1,477 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Code Visualizer JS — Sistem Simulasi Algoritma JavaScript</title>
+    <meta
+      name="description"
+      content="Halaman sistem Code Visualizer JS: visualisasi kode baris demi baris, penjelasan eksekusi, dan animasi flowchart untuk Percabangan, Perulangan, dan Array."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body class="visualizer-page">
+    <!-- Focused Top Navigation -->
+    <header class="navbar" id="navbar">
+      <div class="container lab-nav-container nav-inner">
+        <a
+          href="index.html"
+          class="brand"
+          aria-label="Kembali ke Beranda Code Visualizer JS"
+        >
+          <span class="brand-emblem" aria-hidden="true">
+            <svg
+              width="36"
+              height="36"
+              viewBox="0 0 40 40"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <defs>
+                <linearGradient
+                  id="cvGradViz"
+                  x1="0"
+                  y1="0"
+                  x2="40"
+                  y2="40"
+                  gradientUnits="userSpaceOnUse"
+                >
+                  <stop offset="0%" stop-color="#4f46e5" />
+                  <stop offset="55%" stop-color="#0ea5e9" />
+                  <stop offset="100%" stop-color="#10b981" />
+                </linearGradient>
+              </defs>
+              <rect
+                x="2"
+                y="2"
+                width="36"
+                height="36"
+                rx="11"
+                fill="url(#cvGradViz)"
+              />
+              <path
+                d="M13 13L8.5 20L13 27"
+                stroke="#ffffff"
+                stroke-width="2.4"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+              <path
+                d="M27 13L31.5 20L27 27"
+                stroke="#ffffff"
+                stroke-width="2.4"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+              <path
+                d="M14.5 20C16.2 16.8 18.2 15.5 20 15.5C21.8 15.5 23.8 16.8 25.5 20C23.8 23.2 21.8 24.5 20 24.5C18.2 24.5 16.2 23.2 14.5 20Z"
+                stroke="#e0f2fe"
+                stroke-width="1.8"
+                fill="rgba(255,255,255,0.16)"
+              />
+              <circle cx="20" cy="20" r="2.4" fill="#fde047" />
+            </svg>
+          </span>
+          <span class="brand-text"
+            >Code Visualizer <span class="brand-badge">JS</span></span
+          >
+        </a>
+      </div>
+    </header>
+
+    <main>
+      <!-- Focused 1-Screen Interactive Code Visualizer System -->
+      <section id="media-interaktif" class="lab-section">
+        <div class="container lab-container">
+          <div class="lab-top-row">
+            <div class="lab-header-compact">
+              <span class="section-tag">Sistem Aktif</span>
+              <h1 class="section-title">
+                Code Visualizer — Simulasi Alur JavaScript
+              </h1>
+              <button
+                type="button"
+                class="quick-help-btn"
+                id="btnQuickHelp"
+                aria-expanded="false"
+                aria-controls="quickHelpDrawer"
+              >
+                <span>? Cara Baca</span>
+              </button>
+            </div>
+
+            <!-- Topic Selector Tabs -->
+            <div
+              class="topic-tabs"
+              role="tablist"
+              aria-label="Pilih Materi Algoritma"
+            >
+              <button
+                type="button"
+                class="topic-tab active"
+                role="tab"
+                aria-selected="true"
+                data-topic="percabangan"
+              >
+                <span class="tab-num">01</span>
+                <span class="tab-info">
+                  <strong>Percabangan</strong>
+                  <small>if / else if / else</small>
+                </span>
+              </button>
+              <button
+                type="button"
+                class="topic-tab"
+                role="tab"
+                aria-selected="false"
+                data-topic="perulangan"
+              >
+                <span class="tab-num">02</span>
+                <span class="tab-info">
+                  <strong>Perulangan</strong>
+                  <small>for &amp; while loop</small>
+                </span>
+              </button>
+              <button
+                type="button"
+                class="topic-tab"
+                role="tab"
+                aria-selected="false"
+                data-topic="array"
+              >
+                <span class="tab-num">03</span>
+                <span class="tab-info">
+                  <strong>Array</strong>
+                  <small>Iterasi &amp; operasi</small>
+                </span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Collapsible Beginner Quick Help Strip -->
+          <div class="quick-help-drawer" id="quickHelpDrawer" hidden>
+            <div class="qh-item">
+              <i class="swatch swatch-active"></i>
+              <span
+                ><strong>▶ Biru/Ungu:</strong> Baris kode &amp; langkah sedang
+                berjalan</span
+              >
+            </div>
+            <div class="qh-item">
+              <i class="swatch swatch-true"></i>
+              <span><strong>Hijau (True):</strong> Syarat terpenuhi</span>
+            </div>
+            <div class="qh-item">
+              <i class="swatch swatch-false"></i>
+              <span
+                ><strong>Merah (False):</strong> Syarat tidak terpenuhi</span
+              >
+            </div>
+            <div class="qh-item">
+              <i class="swatch swatch-changed"></i>
+              <span><strong>Kuning:</strong> Nilai variabel baru berubah</span>
+            </div>
+          </div>
+
+          <!-- Scenario & Input Control Bar -->
+          <div class="lab-config-bar">
+            <div class="scenario-selector">
+              <span class="scenario-label">Skenario:</span>
+              <div class="scenario-pills" id="scenarioPills"></div>
+            </div>
+
+            <form class="input-controls" id="inputControlsForm">
+              <!-- Dynamically populated per scenario -->
+            </form>
+          </div>
+
+          <!-- Playback Controls Toolbar -->
+          <div class="playback-bar">
+            <div class="playback-buttons">
+              <button
+                type="button"
+                class="ctrl-btn"
+                id="btnReset"
+                title="Reset ke awal (R)"
+              >
+                <svg
+                  width="15"
+                  height="15"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2.2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <polyline points="1 4 1 10 7 10"></polyline>
+                  <path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"></path>
+                </svg>
+                <span>Reset</span>
+              </button>
+              <button
+                type="button"
+                class="ctrl-btn"
+                id="btnPrev"
+                title="Langkah Sebelumnya (Panah Kiri)"
+              >
+                <svg
+                  width="15"
+                  height="15"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2.2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <polygon points="19 20 9 12 19 4 19 20"></polygon>
+                  <line x1="5" y1="19" x2="5" y2="5"></line>
+                </svg>
+                <span>Mundur</span>
+              </button>
+              <button
+                type="button"
+                class="ctrl-btn ctrl-btn-play"
+                id="btnPlay"
+                title="Putar / Jeda Animasi (Space)"
+              >
+                <svg
+                  id="iconPlay"
+                  width="15"
+                  height="15"
+                  viewBox="0 0 24 24"
+                  fill="currentColor"
+                >
+                  <polygon points="6 3 20 12 6 21 6 3"></polygon>
+                </svg>
+                <svg
+                  id="iconPause"
+                  width="15"
+                  height="15"
+                  viewBox="0 0 24 24"
+                  fill="currentColor"
+                  style="display: none"
+                >
+                  <rect x="6" y="4" width="4" height="16"></rect>
+                  <rect x="14" y="4" width="4" height="16"></rect>
+                </svg>
+                <span id="playBtnText">Putar Alur</span>
+              </button>
+              <button
+                type="button"
+                class="ctrl-btn"
+                id="btnNext"
+                title="Langkah Berikutnya (Panah Kanan)"
+              >
+                <span>Maju</span>
+                <svg
+                  width="15"
+                  height="15"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2.2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <polygon points="5 4 15 12 5 20 5 4"></polygon>
+                  <line x1="19" y1="5" x2="19" y2="19"></line>
+                </svg>
+              </button>
+            </div>
+
+            <div class="playback-progress">
+              <div class="progress-meta">
+                <span id="stepCounterLabel">Langkah 1 / 1</span>
+                <span class="phase-badge" id="phaseBadge">Siap</span>
+              </div>
+              <div
+                class="progress-track"
+                id="progressTrack"
+                title="Klik untuk lompat ke langkah tertentu"
+              >
+                <div class="progress-fill" id="progressFill"></div>
+              </div>
+            </div>
+
+            <div class="speed-control">
+              <label for="speedSelect">Kecepatan:</label>
+              <select id="speedSelect" aria-label="Kecepatan animasi">
+                <option value="1800">0.5x (Lambat)</option>
+                <option value="1100" selected>1x (Normal)</option>
+                <option value="650">1.5x (Cepat)</option>
+                <option value="380">2.5x (Kilat)</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Mobile-Only Panel Filter (Helps mobile users focus without endless scrolling) -->
+          <div
+            class="mobile-view-tabs"
+            id="mobileViewTabs"
+            role="tablist"
+            aria-label="Fokus Tampilan Mobile"
+          >
+            <button type="button" class="mv-tab active" data-view="all">
+              Semua
+            </button>
+            <button type="button" class="mv-tab" data-view="code">
+              Kode &amp; Arti
+            </button>
+            <button type="button" class="mv-tab" data-view="flow">
+              Alur (Flowchart)
+            </button>
+            <button type="button" class="mv-tab" data-view="data">
+              Data &amp; Hasil
+            </button>
+          </div>
+
+          <!-- Main Interactive Workbench Grid (3 Columns = 1 Screen) -->
+          <div class="workbench-grid" id="workbenchGrid" data-mobile-view="all">
+            <!-- Column 1: Visual Code + Per-Line Explanation -->
+            <div class="workbench-col workbench-left" data-panel-group="code">
+              <div class="panel code-panel">
+                <div class="panel-header">
+                  <div class="panel-title">
+                    <span class="panel-dot dot-indigo"></span>
+                    <span>Kode Program JavaScript</span>
+                  </div>
+                  <span class="panel-subtitle" id="codeFileLabel"
+                    >percabangan.js</span
+                  >
+                </div>
+                <div
+                  class="code-container"
+                  id="codeContainer"
+                  role="region"
+                  aria-label="Kode Visual JavaScript"
+                >
+                  <!-- Code lines rendered dynamically -->
+                </div>
+                <div class="code-hint-bar">
+                  <span
+                    >💡 Klik baris kode untuk melihat penjelasan statis baris
+                    tersebut.</span
+                  >
+                </div>
+              </div>
+
+              <!-- Per-Code Step Explanation Card -->
+              <div class="panel explanation-panel" aria-live="polite">
+                <div class="panel-header">
+                  <div class="panel-title">
+                    <span class="panel-dot dot-amber"></span>
+                    <span>Penjelasan Kode &amp; Eksekusi</span>
+                  </div>
+                  <span class="line-indicator-pill" id="activeLineBadge"
+                    >Baris 1</span
+                  >
+                </div>
+                <div class="explanation-body">
+                  <div class="explain-block">
+                    <span class="explain-label">Konsep Baris Kode</span>
+                    <p class="explain-static" id="explainStaticText">-</p>
+                  </div>
+                  <div class="explain-divider"></div>
+                  <div class="explain-block">
+                    <span class="explain-label">Proses Saat Ini (Runtime)</span>
+                    <p class="explain-dynamic" id="explainDynamicText">-</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Column 2: Animated Flowchart -->
+            <div class="workbench-col workbench-center" data-panel-group="flow">
+              <div class="panel flow-panel">
+                <div class="panel-header">
+                  <div class="panel-title">
+                    <span class="panel-dot dot-cyan"></span>
+                    <span>Animasi Alur Algoritma (Flowchart)</span>
+                  </div>
+                  <span class="flow-status-pill" id="flowStatusPill"
+                    >Alur Aktif</span
+                  >
+                </div>
+                <div class="flowchart-viewport" id="flowchartViewport">
+                  <!-- SVG Flowchart rendered dynamically -->
+                </div>
+                <div
+                  class="flow-live-explain"
+                  id="flowLiveExplain"
+                  aria-live="polite"
+                ></div>
+              </div>
+            </div>
+
+            <!-- Column 3: Visual Memory/Array + Variables + Console -->
+            <div class="workbench-col workbench-right" data-panel-group="data">
+              <div class="panel array-visual-panel" id="arrayVisualPanel">
+                <div class="panel-header">
+                  <div class="panel-title">
+                    <span class="panel-dot dot-emerald"></span>
+                    <span id="memoryStripTitle"
+                      >Visualisasi Memori &amp; Elemen</span
+                    >
+                  </div>
+                  <span class="panel-subtitle" id="arrayActionNote"
+                    >Indeks &amp; Nilai</span
+                  >
+                </div>
+                <div class="array-boxes-wrap" id="arrayBoxesWrap">
+                  <!-- Visual array / iteration boxes rendered dynamically -->
+                </div>
+              </div>
+
+              <div class="panel vars-panel">
+                <div class="panel-header">
+                  <div class="panel-title">
+                    <span class="panel-dot dot-indigo"></span>
+                    <span>State Variabel</span>
+                  </div>
+                </div>
+                <div class="vars-table-wrap">
+                  <table class="vars-table">
+                    <thead>
+                      <tr>
+                        <th>Variabel</th>
+                        <th>Tipe</th>
+                        <th>Nilai</th>
+                      </tr>
+                    </thead>
+                    <tbody id="varsTableBody">
+                      <!-- Variables rendered dynamically -->
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+
+              <div class="panel console-panel">
+                <div class="panel-header">
+                  <div class="panel-title">
+                    <span class="panel-dot dot-emerald"></span>
+                    <span>Console Output</span>
+                  </div>
+                </div>
+                <div class="console-output" id="consoleOutput">
+                  <div class="console-empty">Belum ada output console...</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <script src="js/scenarios.js"></script>
+    <script src="js/flowchart.js"></script>
+    <script src="js/app.js"></script>
+  </body>
+</html>

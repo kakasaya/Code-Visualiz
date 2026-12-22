@@ -1,0 +1,662 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>
+      Code Visualizer JS — Media Interaktif Algoritma Pemrograman JavaScript
+    </title>
+    <meta
+      name="description"
+      content="Code Visualizer JS: Media pembelajaran interaktif algoritma pemrograman JavaScript untuk materi Percabangan, Perulangan, dan Array lengkap dengan petunjuk pemula dan evaluasi pemahaman."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <!-- Top Navigation -->
+    <header class="navbar" id="navbar">
+      <div class="container nav-inner">
+        <a href="#hero" class="brand" aria-label="Code Visualizer JS Beranda">
+          <!-- Unique Code Visualizer Emblem Icon -->
+          <span class="brand-emblem" aria-hidden="true">
+            <svg
+              width="38"
+              height="38"
+              viewBox="0 0 40 40"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <defs>
+                <linearGradient
+                  id="cvGrad"
+                  x1="0"
+                  y1="0"
+                  x2="40"
+                  y2="40"
+                  gradientUnits="userSpaceOnUse"
+                >
+                  <stop offset="0%" stop-color="#4f46e5" />
+                  <stop offset="55%" stop-color="#0ea5e9" />
+                  <stop offset="100%" stop-color="#10b981" />
+                </linearGradient>
+              </defs>
+              <rect
+                x="2"
+                y="2"
+                width="36"
+                height="36"
+                rx="11"
+                fill="url(#cvGrad)"
+              />
+              <!-- Code brackets -->
+              <path
+                d="M13 13L8.5 20L13 27"
+                stroke="#ffffff"
+                stroke-width="2.4"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+              <path
+                d="M27 13L31.5 20L27 27"
+                stroke="#ffffff"
+                stroke-width="2.4"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+              <!-- Visual flow eye/node in center -->
+              <path
+                d="M14.5 20C16.2 16.8 18.2 15.5 20 15.5C21.8 15.5 23.8 16.8 25.5 20C23.8 23.2 21.8 24.5 20 24.5C18.2 24.5 16.2 23.2 14.5 20Z"
+                stroke="#e0f2fe"
+                stroke-width="1.8"
+                fill="rgba(255,255,255,0.16)"
+              />
+              <circle cx="20" cy="20" r="2.4" fill="#fde047" />
+            </svg>
+          </span>
+          <span class="brand-text"
+            >Code Visualizer <span class="brand-badge">JS</span></span
+          >
+        </a>
+
+        <nav class="nav-links" id="navLinks" aria-label="Navigasi Utama">
+          <a href="#hero" class="nav-link active" data-section="hero"
+            >Beranda</a
+          >
+          <a href="#identitas" class="nav-link" data-section="identitas"
+            >Identitas &amp; Tujuan</a
+          >
+          <a href="#petunjuk" class="nav-link" data-section="petunjuk"
+            >Petunjuk Pemula</a
+          >
+        </nav>
+
+        <div class="nav-actions">
+          <a href="visualizer.html" class="btn btn-primary btn-sm">
+            <span>Buka Sistem</span>
+            <svg
+              width="16"
+              height="16"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2.2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <polygon points="5 3 19 12 5 21 5 3"></polygon>
+            </svg>
+          </a>
+          <button
+            class="nav-toggle"
+            id="navToggle"
+            type="button"
+            aria-label="Buka menu navigasi"
+            aria-expanded="false"
+          >
+            <span></span><span></span><span></span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <!-- Hero Section -->
+      <section id="hero" class="hero-section">
+        <div class="hero-bg-grid" aria-hidden="true"></div>
+        <div class="container hero-grid">
+          <div class="hero-content">
+            <!-- Unique Title Badge for Code Visualizer -->
+            <div class="hero-title-brand reveal-up">
+              <span class="title-unique-icon" aria-hidden="true">
+                <svg width="26" height="26" viewBox="0 0 40 40" fill="none">
+                  <rect
+                    x="2"
+                    y="2"
+                    width="36"
+                    height="36"
+                    rx="10"
+                    fill="#4f46e5"
+                  />
+                  <path
+                    d="M13 13L8.5 20L13 27M27 13L31.5 20L27 27"
+                    stroke="#ffffff"
+                    stroke-width="2.6"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                  <circle cx="20" cy="20" r="3.5" fill="#34d399" />
+                </svg>
+              </span>
+              <div class="title-brand-meta">
+                <strong>CODE VISUALIZER JS</strong>
+                <span>Media Interaktif Algoritma Pemrograman JavaScript</span>
+              </div>
+              <span class="pulse-dot"></span>
+            </div>
+
+            <h1 class="hero-title reveal-up delay-1">
+              Pahami Logika
+              <span class="animated-word-wrap">
+                <span class="gradient-text" id="heroAnimatedWord"
+                  >Percabangan (If / Else)</span
+                ><span class="typing-cursor" aria-hidden="true">|</span>
+              </span>
+              <br />Lewat Alur Visual Nyata
+            </h1>
+
+            <p class="hero-desc reveal-up delay-2">
+              <strong>Code Visualizer</strong> adalah media pembelajaran
+              interaktif berbahasa Indonesia untuk membantu pelajar dan pemula
+              memahami cara komputer mengeksekusi kode JavaScript baris demi
+              baris—lengkap dengan penjelasan bahasa sederhana, animasi diagram
+              alur (<em>flowchart</em>), serta evaluasi pemahaman mandiri.
+            </p>
+
+            <!-- Quick Identity Highlights inside Hero -->
+            <div class="hero-identity-strip reveal-up delay-2">
+              <div class="id-chip">
+                <span class="id-chip-label">Sasaran</span>
+                <strong>Siswa, Mahasiswa &amp; Pemula</strong>
+              </div>
+              <div class="id-chip">
+                <span class="id-chip-label">Materi Inti</span>
+                <strong>Percabangan • Perulangan • Array</strong>
+              </div>
+              <div class="id-chip">
+                <span class="id-chip-label">Fitur</span>
+                <strong>Penjelasan + Flowchart</strong>
+              </div>
+            </div>
+
+            <div class="hero-cta reveal-up delay-3">
+              <a href="visualizer.html" class="btn btn-primary">
+                <span>Masuk ke Code Visualizer</span>
+                <svg
+                  width="18"
+                  height="18"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2.2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <line x1="5" y1="12" x2="19" y2="12"></line>
+                  <polyline points="12 5 19 12 12 19"></polyline>
+                </svg>
+              </a>
+              <a href="#petunjuk" class="btn btn-outline">
+                <svg
+                  width="18"
+                  height="18"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <circle cx="12" cy="12" r="10"></circle>
+                  <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path>
+                  <line x1="12" y1="17" x2="12.01" y2="17"></line>
+                </svg>
+                <span>Baca Petunjuk Pemula</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Creator Photo Card (replacing the code preview) -->
+          <div class="hero-photo-wrap reveal-up delay-2">
+            <div class="hero-photo-card">
+              <div class="photo-frame">
+                <img
+                  src="pp.jpeg"
+                  alt="Foto Pengembang Media Pembelajaran Code Visualizer JS"
+                />
+                <input
+                  type="file"
+                  id="photoUploadInput"
+                  accept="image/*"
+                  hidden
+                />
+              </div>
+
+              <div class="photo-caption-bar">
+                <div>
+                  <span class="photo-role-tag">Kaka Aburizal</span>
+                  <strong class="photo-title-name"
+                    >Pengembang Media Interaktif</strong
+                  >
+                  <br />
+                </div>
+                <div class="photo-badge-pill">
+                  <span class="pulse-dot"></span>
+                  <span>Aktif</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Floating decorative badge -->
+            <div class="floating-stat-card" aria-hidden="true">
+              <span class="fs-icon">⚡</span>
+              <div>
+                <strong>6 Skenario Interaktif</strong>
+                <small>Sinkron Kode + Flowchart</small>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Identitas Media, Sasaran, Tujuan & Materi Section -->
+      <section id="identitas" class="identity-section">
+        <div class="container">
+          <div class="section-header">
+            <span class="section-tag">Identitas Media</span>
+            <h2 class="section-title">
+              Mengenal Media, Sasaran &amp; Tujuan Pembelajaran
+            </h2>
+            <p class="section-subtitle">
+              Informasi lengkap mengenai identitas aplikasi
+              <strong>Code Visualizer JS</strong>, siapa pengguna yang dituju,
+              capaian pembelajaran, dan materi yang dibahas.
+            </p>
+          </div>
+
+          <div class="identity-grid">
+            <article class="identity-card">
+              <div class="id-card-icon id-icon-indigo">
+                <svg
+                  width="24"
+                  height="24"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                >
+                  <path d="M12 2L2 7l10 5 10-5-10-5z"></path>
+                  <path d="M2 17l10 5 10-5"></path>
+                  <path d="M2 12l10 5 10-5"></path>
+                </svg>
+              </div>
+              <h3>Identitas Media</h3>
+              <ul class="id-list">
+                <li><strong>Nama Media:</strong> Code Visualizer JS</li>
+                <li>
+                  <strong>Jenis:</strong> Media Pembelajaran Interaktif Web
+                </li>
+                <li><strong>Bahasa Kode:</strong> JavaScript (ES6)</li>
+                <li>
+                  <strong>Keunikan:</strong> Halaman sistem terpisah 1 layar
+                  penuh dengan animasi alur <em>flowchart</em> dan penjelasan
+                  baris per baris.
+                </li>
+              </ul>
+            </article>
+
+            <article class="identity-card">
+              <div class="id-card-icon id-icon-cyan">
+                <svg
+                  width="24"
+                  height="24"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                >
+                  <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                  <circle cx="9" cy="7" r="4"></circle>
+                  <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+                  <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+                </svg>
+              </div>
+              <h3>Sasaran Pengguna</h3>
+              <ul class="id-list">
+                <li>
+                  <strong>Pelajar SMA / SMK:</strong> Khususnya jurusan RPL,
+                  TKJ, dan peminatan informatika.
+                </li>
+                <li>
+                  <strong>Mahasiswa Awal:</strong> Mata kuliah Algoritma &amp;
+                  Pemrograman Dasar.
+                </li>
+                <li>
+                  <strong>Pemula / Orang Awam:</strong> Siapa saja yang ingin
+                  memahami logika kode dari nol secara visual tanpa bingung.
+                </li>
+              </ul>
+            </article>
+
+            <article class="identity-card">
+              <div class="id-card-icon id-icon-emerald">
+                <svg
+                  width="24"
+                  height="24"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                >
+                  <circle cx="12" cy="12" r="10"></circle>
+                  <circle cx="12" cy="12" r="6"></circle>
+                  <circle cx="12" cy="12" r="2"></circle>
+                </svg>
+              </div>
+              <h3>Tujuan Pembelajaran</h3>
+              <ul class="id-list">
+                <li>
+                  Memahami urutan eksekusi kode komputer dari baris pertama
+                  hingga selesai.
+                </li>
+                <li>
+                  Melihat langsung dampak perubahan data input terhadap cabang
+                  kondisi dan perulangan.
+                </li>
+                <li>
+                  Mengenal istilah-istilah dasar pemrograman dalam bahasa
+                  sehari-hari.
+                </li>
+              </ul>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Petunjuk Sistem Diperinci Untuk Orang Awam -->
+      <section id="petunjuk" class="guide-section">
+        <div class="container">
+          <div class="section-header">
+            <span class="section-tag">Panduan Ramah Pemula</span>
+            <h2 class="section-title">Petunjuk Lengkap Penggunaan Sistem</h2>
+            <p class="section-subtitle">
+              Baru pertama kali melihat kode program? Jangan khawatir! Baca
+              pengenalan singkat dan ikuti 5 langkah mudah di bawah ini sebelum
+              masuk ke halaman <strong>Code Visualizer</strong>.
+            </p>
+          </div>
+
+          <!-- Bagian 1: Kamus Mini Orang Awam -->
+          <div class="beginner-glossary">
+            <div class="glossary-head">
+              <span class="glossary-badge"
+                >Bagian A • Kenalan Istilah Dasar</span
+              >
+              <h3>
+                4 Istilah Penting yang Perlu Anda Tahu (Bahasa Sehari-hari)
+              </h3>
+            </div>
+            <div class="glossary-grid">
+              <div class="glossary-item">
+                <span class="gl-emoji">📦</span>
+                <strong>Variabel = Kotak Penyimpanan</strong>
+                <p>
+                  Bayangkan kotak berlabel nama. Misalnya
+                  <code>let nilai = 82</code> artinya kita menaruh angka
+                  <strong>82</strong> ke dalam kotak bernama <em>nilai</em>.
+                </p>
+              </div>
+              <div class="glossary-item">
+                <span class="gl-emoji">🚦</span>
+                <strong>Kondisi = Pertanyaan Ya / Tidak</strong>
+                <p>
+                  Komputer mengecek syarat seperti <code>nilai &gt;= 85</code>.
+                  Jika benar disebut <strong>True (Hijau)</strong>, jika salah
+                  disebut <strong>False (Merah)</strong>.
+                </p>
+              </div>
+              <div class="glossary-item">
+                <span class="gl-emoji">🗺️</span>
+                <strong>Flowchart = Peta Jalan Program</strong>
+                <p>
+                  Bentuk <strong>Belah Ketupat (◇)</strong> artinya komputer
+                  sedang bertanya/memilih jalur. Bentuk
+                  <strong>Kotak (▭)</strong> artinya komputer sedang
+                  bekerja/menghitung.
+                </p>
+              </div>
+              <div class="glossary-item">
+                <span class="gl-emoji">🔢</span>
+                <strong>Indeks Array = Nomor Rak Mulai 0</strong>
+                <p>
+                  Array itu rak berisi banyak angka sekaligus, misalnya
+                  <code>[14, 42, 9]</code>. Nomor urut raknya selalu dimulai
+                  dari <strong>[0]</strong>, lalu [1], lalu [2].
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Bagian 2: 5 Langkah Rinci Cara Pakai -->
+          <div class="detailed-steps-wrap">
+            <div class="glossary-head">
+              <span class="glossary-badge"
+                >Bagian B • Langkah Demi Langkah</span
+              >
+              <h3>Cara Menggunakan Halaman Code Visualizer dengan Mudah</h3>
+            </div>
+
+            <div class="detailed-steps-list">
+              <article class="detail-step-card">
+                <div class="ds-num">Langkah 1</div>
+                <div class="ds-content">
+                  <h4>Buka Halaman Sistem &amp; Pilih Topik Materi</h4>
+                  <p>
+                    Klik tombol <strong>"Masuk ke Code Visualizer"</strong>. Di
+                    bagian kanan atas halaman sistem ada 3 pilihan materi:
+                    <strong>01 Percabangan</strong>,
+                    <strong>02 Perulangan</strong>, dan
+                    <strong>03 Array</strong>. Klik salah satu materi yang ingin
+                    dipelajari terlebih dahulu (disarankan mulai dari 01
+                    Percabangan).
+                  </p>
+                </div>
+              </article>
+
+              <article class="detail-step-card">
+                <div class="ds-num">Langkah 2</div>
+                <div class="ds-content">
+                  <h4>Pilih Contoh Kasus &amp; Coba Ubah Nilai Input</h4>
+                  <p>
+                    Di bawah judul materi terdapat pilihan
+                    <strong>Skenario</strong> (misalnya <em>Grade Nilai</em>).
+                    Di sebelah kanannya ada kotak angka input.
+                    <strong>Coba ubah angkanya!</strong> Contoh: ganti nilai
+                    ujian dari <code>82</code> menjadi <code>45</code>, lalu
+                    klik tombol biru <strong>Terapkan</strong> agar sistem
+                    menghitung ulang alur sesuai angka Anda.
+                  </p>
+                </div>
+              </article>
+
+              <article class="detail-step-card">
+                <div class="ds-num">Langkah 3</div>
+                <div class="ds-content">
+                  <h4>
+                    Jalankan Pelan-Pelan (Gunakan Tombol Maju atau Kecepatan
+                    0.5x)
+                  </h4>
+                  <p>
+                    Untuk pemula, kami sangat menyarankan menekan tombol
+                    <strong>Maju</strong> satu per satu agar Anda bisa membaca
+                    setiap langkah tanpa terburu-buru. Jika ingin berjalan
+                    otomatis, klik tombol ungu <strong>Putar Alur</strong> dan
+                    atur pilihan <strong>Kecepatan</strong> menjadi
+                    <em>0.5x (Lambat)</em>.
+                  </p>
+                </div>
+              </article>
+
+              <article class="detail-step-card">
+                <div class="ds-num">Langkah 4</div>
+                <div class="ds-content">
+                  <h4>
+                    Baca Penjelasan Baris &amp; Ikuti Titik Cahaya pada
+                    Flowchart
+                  </h4>
+                  <p>
+                    Setiap kali Anda menekan <strong>Maju</strong>, perhatikan 3
+                    hal yang bergerak bersamaan: <strong>(1)</strong> Baris kode
+                    di kiri menyala dengan tanda panah <code>▶</code>,
+                    <strong>(2)</strong> Kotak <em>Penjelasan Kode</em> di kiri
+                    bawah menerjemahkan maksud baris itu dalam bahasa manusia,
+                    dan <strong>(3)</strong> Titik cahaya bergerak menyusuri
+                    panah pada <em>Flowchart</em> di kolom tengah.
+                  </p>
+                </div>
+              </article>
+
+              <article class="detail-step-card">
+                <div class="ds-num">Langkah 5</div>
+                <div class="ds-content">
+                  <h4>Lihat Perubahan Data di Kanan, Lalu Kerjakan Evaluasi</h4>
+                  <p>
+                    Kolom paling kanan menunjukkan hasil nyata di memori
+                    komputer: kotak <strong>Array/Cabang</strong> yang aktif,
+                    tabel <strong>State Variabel</strong> (akan berkedip kuning
+                    saat nilainya berubah), serta layar hitam
+                    <strong>Console Output</strong> sebagai hasil cetak akhir.
+                    Jika sudah paham, kembali ke halaman ini dan kerjakan
+                    <strong>Evaluasi</strong> di bawah!
+                  </p>
+                </div>
+              </article>
+            </div>
+          </div>
+
+          <!-- Bagian 3: Peta 6 Area Layar Visualizer + Legenda -->
+          <div class="screen-map-box">
+            <div class="glossary-head">
+              <span class="glossary-badge">Bagian C • Peta Layar Sistem</span>
+              <h3>Mengenal 6 Kotak Panel di Halaman Code Visualizer</h3>
+            </div>
+            <div class="screen-map-grid">
+              <div class="map-item">
+                <span class="map-pos">Kiri Atas</span>
+                <strong>Kode Program JS</strong>
+                <p>
+                  Menampilkan kode program. Anda bisa mengklik baris mana saja
+                  untuk membaca fungsi statis baris tersebut.
+                </p>
+              </div>
+              <div class="map-item">
+                <span class="map-pos">Kiri Bawah</span>
+                <strong>Penjelasan Kode &amp; Eksekusi</strong>
+                <p>
+                  Terdiri dari <em>Konsep Baris</em> (arti aturan kode) dan
+                  <em>Proses Saat Ini</em> (apa yang sedang dihitung).
+                </p>
+              </div>
+              <div class="map-item">
+                <span class="map-pos">Tengah</span>
+                <strong>Animasi Flowchart</strong>
+                <p>
+                  Diagram alur yang menunjukkan arah keputusan program, lengkap
+                  dengan panah putar balik pada perulangan.
+                </p>
+              </div>
+              <div class="map-item">
+                <span class="map-pos">Kanan Atas</span>
+                <strong>Visualisasi Memori / Array</strong>
+                <p>
+                  Menampilkan kotak isi array, posisi indeks <code>i</code>,
+                  jalur cabang terpilih, atau langkah iterasi loop.
+                </p>
+              </div>
+              <div class="map-item">
+                <span class="map-pos">Kanan Tengah</span>
+                <strong>State Variabel</strong>
+                <p>
+                  Daftar nilai semua variabel saat ini secara real-time. Baris
+                  berubah warna kuning ketika baru diperbarui.
+                </p>
+              </div>
+              <div class="map-item">
+                <span class="map-pos">Kanan Bawah</span>
+                <strong>Console Output</strong>
+                <p>
+                  Layar hasil cetakan perintah
+                  <code>console.log(...)</code> sehingga Anda melihat hasil
+                  akhir program.
+                </p>
+              </div>
+            </div>
+
+            <div class="guide-legend-bar">
+              <div class="legend-group">
+                <span class="legend-title">Arti Warna Visual:</span>
+                <span class="legend-item"
+                  ><i class="swatch swatch-active"></i> Sedang Berjalan</span
+                >
+                <span class="legend-item"
+                  ><i class="swatch swatch-true"></i> Syarat Benar (True)</span
+                >
+                <span class="legend-item"
+                  ><i class="swatch swatch-false"></i> Syarat Salah
+                  (False)</span
+                >
+                <span class="legend-item"
+                  ><i class="swatch swatch-changed"></i> Nilai Baru
+                  Berubah</span
+                >
+              </div>
+              <div class="shortcut-group">
+                <span class="legend-title">Pintasan Keyboard:</span>
+                <kbd>Space</kbd> Putar/Jeda <kbd>←</kbd> <kbd>→</kbd> Langkah
+                <kbd>R</kbd> Reset
+              </div>
+            </div>
+          </div>
+
+          <div class="guide-cta-wrap">
+            <a href="visualizer.html" class="btn btn-primary">
+              <span>Saya Paham, Buka Halaman Code Visualizer →</span>
+            </a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="footer-bottom">
+        <div class="container footer-inner">
+          <small>
+            &copy; 2026 Kaka Aburizal. Hak cipta dilindungi. Media ini dibuat
+            untuk tujuan pendidikan dan pembelajaran.
+          </small>
+        </div>
+      </div>
+    </footer>
+
+    <script src="js/eval.js"></script>
+    <script src="js/landing.js"></script>
+  </body>
+</html>
