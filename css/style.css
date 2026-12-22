@@ -1037,20 +1037,31 @@ kbd {
 
 .quick-help-drawer {
   display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 14px;
-  padding: 8px 14px;
+  flex-direction: column;
+  gap: 8px;
+  padding: 10px 14px;
   border-radius: 10px;
   background: #ffffff;
-  border: 1px solid rgba(8, 145, 178, 0.25);
-  font-size: 0.78rem;
+  border: 1px solid rgba(8, 145, 178, 0.28);
+  font-size: 0.79rem;
   color: var(--text-muted);
   flex-shrink: 0;
 }
 
 .quick-help-drawer[hidden] {
   display: none;
+}
+
+.qh-guide-line {
+  color: var(--text);
+  line-height: 1.45;
+}
+
+.qh-swatches {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
 }
 
 .qh-item {
@@ -1061,6 +1072,15 @@ kbd {
 
 .qh-item strong {
   color: var(--text);
+}
+
+.mobile-guide-tip {
+  display: none;
+  font-size: 0.82rem;
+  color: var(--primary);
+  background: var(--primary-soft);
+  padding: 8px 12px;
+  border-radius: 8px;
 }
 
 .mobile-view-tabs {
@@ -1918,6 +1938,7 @@ kbd {
   border-bottom: 1px solid var(--surface-alt);
   font-family: var(--font-mono);
   font-size: 0.76rem;
+  word-break: break-word;
 }
 
 .var-row.var-changed {
@@ -2558,21 +2579,31 @@ kbd {
     min-height: 110px;
     max-height: 190px;
   }
+
+  .mobile-guide-tip {
+    display: block;
+    width: 100%;
+  }
 }
 
 @media (max-width: 760px) {
   .container {
-    padding: 0 16px;
+    padding: 0 14px;
   }
 
   .brand {
-    font-size: 1rem;
+    font-size: 0.98rem;
     gap: 8px;
   }
 
   .brand-emblem svg {
     width: 32px;
     height: 32px;
+  }
+
+  .viz-back-btn {
+    padding: 7px 11px;
+    font-size: 0.8rem;
   }
 
   .nav-links {
@@ -2598,39 +2629,63 @@ kbd {
   }
 
   .hero-section {
-    padding: 32px 0 44px;
+    padding: 28px 0 40px;
+  }
+
+  .hero-title-brand {
+    width: 100%;
+    padding: 8px 12px;
   }
 
   .hero-title {
-    font-size: clamp(1.65rem, 6.2vw, 2.25rem);
+    font-size: clamp(1.55rem, 6vw, 2.2rem);
   }
 
   .animated-word-wrap {
-    min-height: 2.35em;
+    display: block;
+    min-height: 1.25em;
   }
 
   .hero-desc {
-    font-size: 0.96rem;
+    font-size: 0.95rem;
+  }
+
+  .hero-identity-strip {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px;
+    margin-bottom: 18px;
+  }
+
+  .hero-identity-strip .id-chip:last-child {
+    grid-column: 1 / -1;
+  }
+
+  .hero-photo-wrap {
+    flex-direction: column;
+    align-items: center;
   }
 
   .hero-photo-card {
-    max-width: 330px;
+    max-width: 340px;
   }
 
   .floating-stat-card {
-    left: 12px;
-    bottom: -10px;
-    padding: 8px 12px;
+    position: static;
+    margin-top: 12px;
+    width: 100%;
+    max-width: 340px;
+    justify-content: center;
+    animation: none;
   }
 
   .identity-section,
   .guide-section,
   .eval-section {
-    padding: 44px 0;
+    padding: 40px 0;
   }
 
   .section-header {
-    margin-bottom: 26px;
+    margin-bottom: 24px;
   }
 
   .beginner-glossary,
@@ -2639,11 +2694,10 @@ kbd {
   .eval-start-card,
   .eval-quiz-card,
   .eval-result-card {
-    padding: 16px;
+    padding: 15px;
     border-radius: 14px;
   }
 
-  .hero-identity-strip,
   .identity-grid,
   .materi-cards-row,
   .glossary-grid,
@@ -2652,6 +2706,10 @@ kbd {
   .eval-options-grid,
   .result-top-grid {
     grid-template-columns: 1fr;
+  }
+
+  .desktop-only-shortcuts {
+    display: none;
   }
 
   .detail-step-card {
@@ -2687,7 +2745,7 @@ kbd {
     font-size: 0.66rem;
   }
 
-  /* Touch-friendly input bar & playback controls on mobile */
+  /* Touch-friendly input bar & compact sticky playback controls on mobile */
   .lab-config-bar {
     padding: 10px 12px;
     gap: 8px;
@@ -2708,7 +2766,7 @@ kbd {
   .speed-control select,
   .eval-name-field input {
     font-size: 16px;
-    min-height: 38px;
+    min-height: 36px;
   }
 
   .input-group input[type="text"] {
@@ -2718,21 +2776,26 @@ kbd {
 
   .btn-apply,
   .btn-secondary-sm {
-    min-height: 38px;
+    min-height: 36px;
     padding: 6px 12px;
+  }
+
+  .playback-bar {
+    padding: 8px 10px;
+    gap: 7px;
   }
 
   .playback-buttons {
     width: 100%;
     display: grid;
     grid-template-columns: auto auto 1fr auto;
-    gap: 6px;
+    gap: 5px;
   }
 
   .ctrl-btn {
     justify-content: center;
-    min-height: 38px;
-    padding: 6px 9px;
+    min-height: 36px;
+    padding: 5px 8px;
     font-size: 0.78rem;
   }
 
@@ -2742,22 +2805,40 @@ kbd {
 
   .playback-progress {
     min-width: 0;
-    flex: 1 1 55%;
+    flex: 1 1 52%;
+  }
+
+  .speed-control {
+    flex-shrink: 0;
+  }
+
+  .speed-control label {
+    display: none;
   }
 
   .code-container {
     font-size: 0.76rem;
     max-height: 290px;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .code-line {
+    min-width: max-content;
   }
 
   .explain-static,
   .explain-dynamic {
-    font-size: 0.86rem;
+    font-size: 0.88rem;
+    line-height: 1.5;
   }
 
   .flowchart-viewport {
     min-height: 260px;
     padding: 6px;
+  }
+
+  .fc-node-text {
+    font-size: 12.5px;
   }
 
   .eval-name-field input {
@@ -2790,7 +2871,7 @@ kbd {
   }
 
   .lab-header-compact .section-title {
-    font-size: 1.05rem;
+    font-size: 1.02rem;
   }
 
   .tab-info small {
@@ -2798,7 +2879,7 @@ kbd {
   }
 
   .ctrl-btn span {
-    font-size: 0.74rem;
+    font-size: 0.73rem;
   }
 
   .mv-tab {
@@ -2809,5 +2890,11 @@ kbd {
   .guide-legend-bar {
     padding: 12px;
     font-size: 0.8rem;
+  }
+}
+
+@media (max-width: 420px) {
+  .animated-word-wrap {
+    min-height: 2.35em;
   }
 }
